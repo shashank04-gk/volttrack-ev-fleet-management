@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><a class="back-link" href="{{ url_for('vehicles.index') }}">← Vehicles</a><h1>{{ title }}</h1><p>Keep your fleet information accurate for better reporting.</p></div></div>
+<section class="content-card form-card"><form method="post" class="form-stack" novalidate>{{ form.hidden_tag() }}
+<div class="form-field">{{ form.registration_number.label }}{{ form.registration_number(class_="input", placeholder="e.g. EV-2048") }}<small class="field-hint">Unique within your fleet. We'll save it in uppercase.</small>{% for error in form.registration_number.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+<div class="form-field">{{ form.model.label }}{{ form.model(class_="input", placeholder="e.g. Tesla Model 3") }}{% for error in form.model.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+<div class="form-field">{{ form.battery_capacity.label }}{{ form.battery_capacity(class_="input", placeholder="e.g. 75", step="0.1", min="0.1") }}{% for error in form.battery_capacity.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+<div class="form-actions"><a class="button button-secondary" href="{{ url_for('vehicles.index') }}">Cancel</a>{{ form.submit(class_="button button-primary") }}</div>
+</form></section>
+{% endblock %}

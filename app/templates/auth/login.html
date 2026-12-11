@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="auth-wrap"><div class="auth-card"><a class="brand auth-brand" href="{{ url_for('main.home') }}"><span class="brand-mark">V</span><span>volttrack<span class="brand-dot">.</span></span></a><span class="eyebrow">WELCOME BACK</span><h1>Sign in to your fleet</h1><p class="muted">Pick up where you left off.</p>
+<form method="post" class="form-stack" novalidate>{{ form.hidden_tag() }}
+  <div class="form-field">{{ form.email.label }}{{ form.email(class_="input", placeholder="you@company.com", autocomplete="email") }}{% for error in form.email.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+  <div class="form-field">{{ form.password.label }}{{ form.password(class_="input", placeholder="Your password", autocomplete="current-password") }}{% for error in form.password.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+  {{ form.submit(class_="button button-primary button-full") }}
+</form><p class="auth-switch">New to VoltTrack? <a href="{{ url_for('auth.register') }}">Create an account</a></p></div><div class="auth-aside"><span class="aside-orb">ϟ</span><p>Know your energy.<br><strong>Own your efficiency.</strong></p><span class="aside-caption">A clearer view of your fleet starts here.</span></div></section>
+{% endblock %}

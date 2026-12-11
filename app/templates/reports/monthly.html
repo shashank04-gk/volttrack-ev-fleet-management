@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Monthly reports{% endblock %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">ENERGY &amp; COST INSIGHTS</span><h1>Monthly reports</h1><p>Understand consumption and charging spend across your fleet.</p></div></div>
+<section class="content-card report-filter-card"><form class="report-filter" method="get"><div class="filter-field">{{ form.month.label }}{{ form.month(class_="input select-input") }}</div><div class="filter-field">{{ form.year.label }}{{ form.year(class_="input", min="2000", max="2100") }}</div><button class="button button-primary" type="submit">View report <span>→</span></button></form></section>
+<div class="report-period"><span class="period-icon">▦</span><span>REPORTING PERIOD</span><strong>{{ month_label }}</strong></div>
+<div class="metric-grid report-metrics">
+  <article class="metric-card"><div class="metric-top"><span class="metric-icon icon-green">ϟ</span><span class="metric-trend">THIS MONTH</span></div><span class="metric-label">Energy consumed</span><strong>{{ energy_total|number }} <small>kWh</small></strong><span class="metric-foot">Total across {{ vehicles|length }} vehicles</span></article>
+  <article class="metric-card"><div class="metric-top"><span class="metric-icon icon-amber">₹</span><span class="metric-trend">THIS MONTH</span></div><span class="metric-label">Charging cost</span><strong>{{ cost_total|currency }}</strong><span class="metric-foot">All recorded charging expenses</span></article>
+  <article class="metric-card"><div class="metric-top"><span class="metric-icon icon-blue">⊘</span><span class="metric-trend">AVERAGE RATE</span></div><span class="metric-label">Cost per kWh</span><strong>{{ average_cost|currency }}</strong><span class="metric-foot">Weighted by total energy</span></article>
+  <article class="metric-card"><div class="metric-top"><span class="metric-icon icon-purple">↗</span><span class="metric-trend">THIS MONTH</span></div><span class="metric-label">Charging sessions</span><strong>{{ session_count }}</strong><span class="metric-foot">Across your fleet</span></article>
+</div>
+<div class="chart-grid-layout"><section class="content-card chart-card"><div class="section-heading"><div><h2>Energy by vehicle</h2><p>Monthly consumption in kWh</p></div></div>{% if vehicles %}<div class="chart-container"><canvas id="energyChart" aria-label="Bar chart showing energy consumed per vehicle"></canvas></div>{% else %}<div class="chart-empty">Add a vehicle to start exploring your fleet data.</div>{% endif %}</section>
+<section class="content-card chart-card"><div class="section-heading"><div><h2>Charging spend</h2><p>Cost per vehicle in INR</p></div></div>{% if vehicles %}<div class="chart-container"><canvas id="costChart" aria-label="Doughnut chart showing charging spend by vehicle"></canvas></div>{% else %}<div class="chart-empty">Your vehicle comparison will appear here.</div>{% endif %}</section></div>
+<section class="content-card report-table-card"><div class="section-heading"><div><h2>Vehicle breakdown</h2><p>Monthly usage and costs by vehicle</p></div></div>{% if vehicles %}<div class="table-wrap"><table><thead><tr><th>VEHICLE</th><th>SESSIONS</th><th>ENERGY</th><th>CHARGING COST</th><th>AVG. COST / KWH</th></tr></thead><tbody>{% for vehicle in vehicles %}<tr><td><span class="vehicle-cell"><span class="table-car">ϟ</span><span><strong>{{ vehicle.registration_number }}</strong><small>{{ vehicle.model }}</small></span></span></td><td>{{ vehicle.sessions }}</td><td class="strong-cell">{{ vehicle.energy|number }} kWh</td><td class="strong-cell">{{ vehicle.cost|currency }}</td><td>{{ (vehicle.cost / vehicle.energy)|currency if vehicle.energy else '—' }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><h3>No vehicles to report</h3><p>Add a vehicle to see the monthly analytics.</p><a class="button button-primary button-small" href="{{ url_for('vehicles.create') }}">Add vehicle</a></div>{% endif %}</section>
+{% endblock %}
+{% block scripts %}
+{% if vehicles %}<script>
+const reportVehicles = {{ vehicles|tojson }};
+const chartColors = ['#2aa879', '#4b8acb', '#a17bd0', '#e7a64e', '#e47778', '#43b7b2', '#78909c'];
+const chartOptions = {responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{grid:{display:false},ticks:{color:'#778686'}},y:{beginAtZero:true,grid:{color:'#edf1ef'},ticks:{color:'#778686'}}}};
+const rupees = new Intl.NumberFormat('en-IN', {style:'currency',currency:'INR',maximumFractionDigits:2});
+new Chart(document.getElementById('energyChart'), {type:'bar',data:{labels:reportVehicles.map(v=>v.registration_number),datasets:[{data:reportVehicles.map(v=>v.energy),backgroundColor:chartColors,borderRadius:6,maxBarThickness:42}]},options:chartOptions});
+new Chart(document.getElementById('costChart'), {type:'doughnut',data:{labels:reportVehicles.map(v=>v.registration_number),datasets:[{data:reportVehicles.map(v=>v.cost),backgroundColor:chartColors,borderWidth:0,hoverOffset:5}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{tooltip:{callbacks:{label:(context)=>`${context.label}: ${rupees.format(context.raw)}`}},legend:{position:'bottom',labels:{usePointStyle:true,pointStyle:'circle',padding:18,color:'#586b69'}}}}});
+</script>{% endif %}
+{% endblock %}

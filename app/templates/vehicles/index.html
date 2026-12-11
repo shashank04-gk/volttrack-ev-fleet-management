@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Vehicles{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">YOUR ELECTRIC FLEET</span><h1>Vehicles</h1><p>Manage the vehicles you monitor in VoltTrack.</p></div><a class="button button-primary" href="{{ url_for('vehicles.create') }}"><span class="plus">+</span> Add vehicle</a></div>
+<section class="content-card">
+<div class="section-heading"><div><h2>Fleet vehicles <span class="count-badge">{{ vehicles|length }}</span></h2><p>Vehicle details and battery capacity</p></div></div>
+{% if vehicles %}<div class="table-wrap"><table><thead><tr><th>REGISTRATION</th><th>VEHICLE MODEL</th><th>BATTERY CAPACITY</th><th>SESSIONS</th><th></th></tr></thead><tbody>{% for vehicle in vehicles %}<tr><td><span class="registration-chip">{{ vehicle.registration_number }}</span></td><td><span class="vehicle-cell"><span class="table-car">ϟ</span><strong>{{ vehicle.model }}</strong></span></td><td>{{ vehicle.battery_capacity|number }} kWh</td><td>{{ vehicle.charging_sessions|length }}</td><td><div class="row-actions"><a class="icon-button" href="{{ url_for('vehicles.edit', vehicle_id=vehicle.id) }}" aria-label="Edit {{ vehicle.registration_number }}">✎</a><form method="post" action="{{ url_for('vehicles.delete', vehicle_id=vehicle.id) }}" onsubmit="return confirm('Remove this vehicle from your fleet?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="icon-button danger-icon" aria-label="Delete {{ vehicle.registration_number }}">×</button></form></div></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><span class="empty-icon">▣</span><h3>Your fleet starts here</h3><p>Add a vehicle to begin tracking energy and charging costs.</p><a class="button button-primary button-small" href="{{ url_for('vehicles.create') }}">Add your first vehicle</a></div>{% endif %}
+</section>
+{% endblock %}

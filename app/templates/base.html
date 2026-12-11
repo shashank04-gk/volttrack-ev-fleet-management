@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a2a">
+  <title>{% block title %}VoltTrack{% endblock %} · VoltTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tariff.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+{% if current_user.is_authenticated %}
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('main.dashboard') }}"><span class="brand-mark">V</span><span>volttrack<span class="brand-dot">.</span></span></a>
+      <div class="workspace-label">FLEET WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link {% if request.endpoint == 'main.dashboard' %}active{% endif %}" href="{{ url_for('main.dashboard') }}"><span class="nav-icon">⌂</span> Overview</a>
+        <a class="nav-link {% if request.endpoint and request.endpoint.startswith('vehicles.') %}active{% endif %}" href="{{ url_for('vehicles.index') }}"><span class="nav-icon">▣</span> Vehicles</a>
+        <a class="nav-link {% if request.endpoint and request.endpoint.startswith('sessions.') %}active{% endif %}" href="{{ url_for('sessions.index') }}"><span class="nav-icon">↗</span> Charging history</a>
+        <a class="nav-link {% if request.endpoint and request.endpoint.startswith('reports.') %}active{% endif %}" href="{{ url_for('reports.monthly') }}"><span class="nav-icon">▥</span> Reports</a>
+        <a class="nav-link {% if request.endpoint and request.endpoint.startswith('settings.') %}active{% endif %}" href="{{ url_for('settings.electricity') }}"><span class="nav-icon">₹</span> Electricity rate</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><span class="tip-icon">✳</span><strong>Drive smarter</strong><p>Turn charging data into more efficient fleet operations.</p></div>
+        <div class="profile-row"><span class="avatar">{{ current_user.name[:1]|upper }}</span><span class="profile-name">{{ current_user.name }}<small>Fleet operator</small></span><form action="{{ url_for('auth.logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="logout-button" aria-label="Sign out" title="Sign out">↪</button></form></div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><span class="mobile-brand"><span class="brand-mark">V</span> volttrack.</span><span class="topbar-label">EV FLEET ENERGY &amp; CHARGING ANALYTICS</span><span class="topbar-date">{{ today.strftime('%A, %b %d') if today is defined else '' }}</span></header>
+      <div class="page-content">
+{% else %}
+  <header class="public-nav"><a class="brand" href="{{ url_for('main.home') }}"><span class="brand-mark">V</span><span>volttrack<span class="brand-dot">.</span></span></a><div><a class="public-link" href="{{ url_for('auth.login') }}">Sign in</a><a class="button button-primary button-small" href="{{ url_for('auth.register') }}">Get started</a></div></header>
+  <main>
+{% endif %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash flash-{{ category }}" role="status">{{ message }}<button type="button" class="flash-close" aria-label="Dismiss notification">×</button></div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+{% if current_user.is_authenticated %}
+      </div>
+    </main>
+  </div>
+{% else %}
+  </main>
+{% endif %}
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
