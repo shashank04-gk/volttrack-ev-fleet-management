@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Electricity rate{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">PERSONALIZE COST ESTIMATES</span><h1>Electricity rate</h1><p>Set the per-unit rate that VoltTrack can use to suggest charging costs.</p></div></div>
+<div class="tariff-explainer"><span class="tariff-banner-icon">₹</span><div><strong>There is no single electricity rate for all of India.</strong><p>Domestic rates depend on your state, utility, tariff category, and consumption slab. Enter the applicable per-kWh rate from your latest bill. This is a manual estimate setting—not a live tariff lookup—and does not include fixed charges, taxes, or other bill adjustments unless you include them in the rate.</p></div></div>
+<section class="content-card form-card tariff-form-card"><form method="post" class="form-stack" novalidate>{{ form.hidden_tag() }}
+<div class="form-field">{{ form.location_label.label }}{{ form.location_label(class_="input", placeholder="e.g. BESCOM · Bengaluru · domestic slab") }}<small class="field-hint">Add your state, city, electricity provider, or slab so you know which rate this is.</small>{% for error in form.location_label.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+<div class="form-field">{{ form.rate_per_kwh.label }}{{ form.rate_per_kwh(class_="input", placeholder="e.g. 8.50", min="0", max="1000", step="0.01") }}<small class="field-hint">Enter rupees per kilowatt-hour (unit). Check the applicable energy charge on your bill.</small>{% for error in form.rate_per_kwh.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+{% if tariff %}<div class="saved-rate">Current saved rate: <strong>{{ tariff.rate_per_kwh|currency }} / kWh</strong><span>{{ tariff.location_label }} · Last updated {{ tariff.updated_at.strftime('%d %b %Y') }}</span></div>{% endif %}
+<div class="form-actions">{{ form.submit(class_="button button-primary") }}</div>
+</form></section>
+{% endblock %}

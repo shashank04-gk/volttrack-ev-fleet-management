@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="auth-wrap"><div class="auth-card"><a class="brand auth-brand" href="{{ url_for('main.home') }}"><span class="brand-mark">V</span><span>volttrack<span class="brand-dot">.</span></span></a><span class="eyebrow">YOUR FLEET, IN FOCUS</span><h1>Create your account</h1><p class="muted">Set up your private fleet workspace.</p>
+<form method="post" class="form-stack" novalidate>{{ form.hidden_tag() }}
+  <div class="form-field">{{ form.name.label }}{{ form.name(class_="input", placeholder="Your name", autocomplete="name") }}{% for error in form.name.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+  <div class="form-field">{{ form.email.label }}{{ form.email(class_="input", placeholder="you@company.com", autocomplete="email") }}{% for error in form.email.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+  <div class="form-field">{{ form.password.label }}{{ form.password(class_="input", placeholder="At least 8 characters", autocomplete="new-password") }}{% for error in form.password.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+  <div class="form-field">{{ form.confirm_password.label }}{{ form.confirm_password(class_="input", placeholder="Repeat password", autocomplete="new-password") }}{% for error in form.confirm_password.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+  {{ form.submit(class_="button button-primary button-full") }}
+</form><p class="auth-switch">Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p></div><div class="auth-aside"><span class="aside-orb">ϟ</span><p>Know your energy.<br><strong>Own your efficiency.</strong></p><span class="aside-caption">A clearer view of your fleet starts here.</span></div></section>
+{% endblock %}

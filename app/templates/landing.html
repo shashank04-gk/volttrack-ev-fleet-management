@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Fleet energy, in focus{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="eyebrow-dot"></span> ENERGY INTELLIGENCE FOR EV FLEETS</span>
+    <h1>Every charge.<br><span>More informed.</span></h1>
+    <p class="hero-text">Bring your fleet's charging, energy use and costs together in one clear view. Make every kilowatt-hour count.</p>
+    <div class="hero-actions"><a class="button button-primary" href="{{ url_for('auth.register') }}">Create your workspace <span>→</span></a><a class="text-link" href="{{ url_for('auth.login') }}">I already have an account</a></div>
+    <div class="hero-proof"><span class="proof-icon">✓</span> Your fleet data stays private and secure</div>
+  </div>
+  <div class="hero-visual">
+    <div class="visual-glow"></div>
+    <div class="mock-dashboard">
+      <div class="mock-header"><div><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></div><span>FLEET OVERVIEW</span><span>•••</span></div>
+      <div class="mock-title">Energy overview <span>↗</span></div>
+      <div class="mock-subtitle">A snapshot of your fleet</div>
+      <div class="mock-stats"><div><span>ENERGY THIS MONTH</span><strong>2,840 <small>kWh</small></strong><em>↑ 12.8% <i>vs last month</i></em></div><div><span>CHARGING COST</span><strong>₹486<small>.20</small></strong><em class="mock-muted">Across 34 sessions</em></div></div>
+      <div class="mock-chart-label">Energy consumption <small>LAST 7 DAYS</small></div>
+      <div class="mock-chart"><div class="chart-grid"></div><svg viewBox="0 0 540 115" preserveAspectRatio="none" aria-label="Illustrative energy consumption trend"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#57d6a0" stop-opacity=".24"/><stop offset="1" stop-color="#57d6a0" stop-opacity="0"/></linearGradient></defs><path d="M0 94 C35 83 48 89 78 71 S120 74 150 63 S193 68 220 49 S255 60 286 40 S330 48 360 35 S397 45 426 22 S470 40 500 14 S525 24 540 8 V115 H0Z" fill="url(#fill)"/><path d="M0 94 C35 83 48 89 78 71 S120 74 150 63 S193 68 220 49 S255 60 286 40 S330 48 360 35 S397 45 426 22 S470 40 500 14 S525 24 540 8" fill="none" stroke="#57d6a0" stroke-width="3"/></svg></div>
+      <div class="mock-days"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+      <div class="mock-footer"><span><i class="legend-dot"></i> Energy used</span><span>View full report <b>→</b></span></div>
+    </div>
+    <div class="floating-note"><span class="note-icon">↗</span><span><strong>Cost per kWh</strong><small>Track every session</small></span></div>
+  </div>
+</section>
+<section class="landing-foot"><span>BUILT FOR OPERATORS WHO THINK AHEAD</span><div><span>01 — Fleet visibility</span><span>02 — Smarter charging</span><span>03 — Clearer costs</span></div></section>
+{% endblock %}
